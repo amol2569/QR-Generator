@@ -1,0 +1,73 @@
+/* Gradient Navbar */
+.bg-gradient-primary {
+  background: linear-gradient(90deg, #007bff, #0056b3);
+}
+
+/* Body Background */
+body {
+  width:500px;
+  margin:20px auto;
+  background: #f4f7fb;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Input Fields */
+input.form-control {
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 15px;
+}
+
+/* Buttons */
+button.btn-primary {
+  border-radius: 12px;
+  font-size: 16px;
+  padding: 12px;
+}
+
+/* QR Image Styling */
+#qrImage {
+  background: #fff;
+  border: 2px solid #007bff;
+}
+
+.bg-gradient-primary {
+  background: linear-gradient(90deg, #007bff, #0056b3);
+}
+
+body {
+  background: #f8faff;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+input.form-control {
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 15px;
+}
+
+button.btn-primary {
+  border-radius: 12px;
+  font-size: 16px;
+  padding: 12px;
+  transition: 0.3s;
+}
+
+button.btn-primary:hover {
+  background-color: #0056b3;
+}
+
+#qrImage {
+  background: #fff;
+  border: 2px solid #007bff;
+}
+
+.card {
+  background: #ffffff;
+  transition: 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}

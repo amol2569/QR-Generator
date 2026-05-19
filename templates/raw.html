@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart QR</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css')}}">
+  
+</head>
+<body>
+ 
+
+  <nav class="navbar">
+    <!-- Left side logo -->
+    <div class="logo">
+      <img src="/static/img/smartQR logo1.png" alt="Smart QR Logo">
+    </div>
+
+    <!-- Right side links -->
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+      <li><button class="login-btn">Login</button></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <h2>UPI QR Code Generator</h2>
+    <form id="qrForm" method="POST" action="/generate" target="qrFrame">
+      <input type="text" name="upi_id" placeholder="Enter your UPI ID" required>
+      <input type="number" name="amount" placeholder="Enter Amount (optional)">
+      <input type="text" name="note" placeholder="Enter Note (optional)">
+      <button type="submit">Generate QR</button>
+    </form>
+    <img id="qrImage" style="margin:20px auto; max-width:180px; display:none;">
+
+  </div>
+
+  <script>
+document.getElementById("qrForm").addEventListener("submit", function(e) {
+  e.preventDefault(); // stop default form submit
+  let formData = new FormData(this);
+
+  fetch("/generate", { method: "POST", body: formData })
+    .then(res => res.blob())
+    .then(blob => {
+      let url = URL.createObjectURL(blob);
+      let img = document.getElementById("qrImage");
+      img.src = url;
+      img.style.display = "block";
+    });
+});
+</script>
+</body>
+</html>
+
+
+
+CREATE DATABASE upi_qr_db;
+
+USE upi_qr_db;
+
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100),
+    email VARCHAR(100) UNIQUE,
+    password VARCHAR(100)
+);
